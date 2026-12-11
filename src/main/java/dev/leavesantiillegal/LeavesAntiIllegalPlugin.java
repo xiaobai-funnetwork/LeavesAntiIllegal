@@ -5,6 +5,8 @@ import dev.leavesantiillegal.listener.InventoryListener;
 import dev.leavesantiillegal.listener.PlayerListener;
 import dev.leavesantiillegal.scanner.LoadedContainerScanner;
 import dev.leavesantiillegal.scanner.OfflinePlayerDataScanner;
+import dev.leavesantiillegal.update.UpdateChecker;
+import java.io.File;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
@@ -27,6 +29,7 @@ public final class LeavesAntiIllegalPlugin extends JavaPlugin {
     private BukkitTask onlineScanTask;
     private LoadedContainerScanner loadedContainerScanner;
     private OfflinePlayerDataScanner offlinePlayerDataScanner;
+    private UpdateChecker updateChecker;
 
     @Override
     public void onEnable() {
@@ -83,6 +86,8 @@ public final class LeavesAntiIllegalPlugin extends JavaPlugin {
         loadedContainerScanner.start();
         offlinePlayerDataScanner = new OfflinePlayerDataScanner(this);
         offlinePlayerDataScanner.start();
+        updateChecker = new UpdateChecker(this);
+        updateChecker.start();
     }
 
     private void stopScanners() {
@@ -97,6 +102,10 @@ public final class LeavesAntiIllegalPlugin extends JavaPlugin {
         if (offlinePlayerDataScanner != null) {
             offlinePlayerDataScanner.stop();
             offlinePlayerDataScanner = null;
+        }
+        if (updateChecker != null) {
+            updateChecker.stop();
+            updateChecker = null;
         }
     }
 
@@ -221,6 +230,14 @@ public final class LeavesAntiIllegalPlugin extends JavaPlugin {
 
     public OfflinePlayerDataScanner getOfflinePlayerDataScanner() {
         return offlinePlayerDataScanner;
+    }
+
+    public File getPluginFile() {
+        return getFile();
+    }
+
+    public UpdateChecker getUpdateChecker() {
+        return updateChecker;
     }
 
     public static LeavesAntiIllegalPlugin getInstance() {

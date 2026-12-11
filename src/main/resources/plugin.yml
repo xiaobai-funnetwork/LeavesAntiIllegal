@@ -20,6 +20,6 @@ permissions:
 commands:
   antiillegal:
     description: 违禁物品管理命令
-    usage: /antiillegal <reload|scan|check|status>
+    usage: /antiillegal <reload|scan|check|status|update>
     permission: antiillegal.admin
     aliases: [ai, illegal]

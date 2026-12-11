@@ -3,6 +3,13 @@ stages:
   - build
   - release
 
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
+    - if: '$CI_COMMIT_BRANCH'
+    - when: never
+
 variables:
   GIT_DEPTH: "1"
   GIT_TERMINAL_PROMPT: "0"
@@ -16,8 +23,7 @@ before_script:
   - export PATH="${MAVEN_HOME}/bin:/volume2/1/gitlab-runner/bin:${PATH}"
   - export BASE_VERSION="$(tr -d '\r\n' < version.txt)"
   - test -n "$BASE_VERSION"
-  - export RELEASE_REVISION="$(date -u -d "$CI_PIPELINE_CREATED_AT" +%Y%m%d%H%M%S)"
-  - export RELEASE_VERSION="${BASE_VERSION}-${RELEASE_REVISION}"
+  - export RELEASE_VERSION="$BASE_VERSION"
   - echo "Building LeavesAntiIllegal ${RELEASE_VERSION}"
 
 clean:
@@ -44,18 +50,32 @@ publish_gitlab_release:
     - job: build
       artifacts: true
   rules:
-    - if: '$CI_COMMIT_TAG'
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/'
+    - when: never
   before_script:
     - export PATH="/volume2/1/gitlab-runner/bin:${PATH}"
+    - export RELEASE_TAG="$CI_COMMIT_TAG"
+    - export RELEASE_VERSION="${CI_COMMIT_TAG#v}"
     - export BASE_VERSION="$(tr -d '\r\n' < version.txt)"
-    - export RELEASE_REVISION="$(date -u -d "$CI_PIPELINE_CREATED_AT" +%Y%m%d%H%M%S)"
-    - export RELEASE_VERSION="${BASE_VERSION}-${RELEASE_REVISION}"
+    - test "$RELEASE_VERSION" = "$BASE_VERSION"
     - export RELEASE_DESCRIPTION="$(cat Description.txt)"
-    - test -n "$RELEASE_VERSION"
     - test -n "$RELEASE_DESCRIPTION"
     - test -f "plugin/target/LeavesAntiIllegal-${RELEASE_VERSION}.jar"
   script:
-    - export RELEASE_TAG="v${RELEASE_VERSION}"
+    - |
+      release_status=$(curl --silent --output /dev/null --write-out "%{http_code}" \
+        --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${RELEASE_TAG}")
+      if [ "$release_status" = "200" ]; then
+        echo "Release ${RELEASE_TAG} already exists; skipping."
+        exit 0
+      fi
+      if [ "$release_status" = "401" ] || [ "$release_status" = "403" ]; then
+        echo "Release lookup not permitted (HTTP ${release_status}); continuing with create." >&2
+      elif [ "$release_status" != "404" ]; then
+        echo "Unexpected release lookup status: ${release_status}" >&2
+        exit 1
+      fi
     - export RELEASE_ASSET_URL="${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_SHA}/raw/plugin/target/LeavesAntiIllegal-${RELEASE_VERSION}.jar?job=build"
     - release-cli create --name "LeavesAntiIllegal ${RELEASE_VERSION}" --tag-name "$RELEASE_TAG" --ref "$CI_COMMIT_SHA" --description "$RELEASE_DESCRIPTION" --assets-link "{\"name\":\"LeavesAntiIllegal-${RELEASE_VERSION}.jar\",\"url\":\"${RELEASE_ASSET_URL}\"}"
+  resource_group: gitlab-release

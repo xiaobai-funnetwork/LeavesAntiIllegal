@@ -26,6 +26,11 @@
             <version>6.1</version>
         </dependency>
         <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+        <dependency>
             <groupId>dev.leavesantiillegal</groupId>
             <artifactId>LeavesAntiIllegal-v1_20_1</artifactId>
             <version>${project.version}</version>
@@ -69,10 +74,15 @@
                                     <pattern>net.querz</pattern>
                                     <shadedPattern>dev.leavesantiillegal.lib.querz</shadedPattern>
                                 </relocation>
+                                <relocation>
+                                    <pattern>com.google.gson</pattern>
+                                    <shadedPattern>dev.leavesantiillegal.lib.gson</shadedPattern>
+                                </relocation>
                             </relocations>
                             <artifactSet>
                                 <includes>
                                     <include>com.github.Querz:NBT</include>
+                                    <include>com.google.code.gson:gson</include>
                                     <include>dev.leavesantiillegal:LeavesAntiIllegal-v1_20_1</include>
                                     <include>dev.leavesantiillegal:LeavesAntiIllegal-v1_21</include>
                                     <include>dev.leavesantiillegal:LeavesAntiIllegal-v26_2</include>
@@ -81,6 +91,12 @@
                             <filters>
                                 <filter>
                                     <artifact>com.github.Querz:NBT</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>com.google.code.gson:gson</artifact>
                                     <excludes>
                                         <exclude>META-INF/MANIFEST.MF</exclude>
                                     </excludes>

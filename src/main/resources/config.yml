@@ -1,6 +1,6 @@
 # LeavesAntiIllegal 默认配置；适用于 Bukkit API 兼容服务端，修改后执行 /antiillegal reload 重载。
 # 时间单位说明：20 tick = 1 秒；数值越小扫描越频繁，服务器开销也会越高。
-config-version: 4 # 配置结构版本，仅用于识别配置代次；请勿手动改小，例如当前版本为 4。
+config-version: 5 # 配置结构版本，仅用于识别配置代次；请勿手动改小，例如当前版本为 5。
 
 # 是否向拥有 antiillegal.notify 权限的在线管理员发送违禁物通知；示例：false 表示只写控制台日志。
 notify-admins: true # 默认 true；玩家本人不会收到重复的管理员通知。
@@ -97,6 +97,34 @@ scanners: # 扫描器配置根节点；所有新增功能默认开启。
     log-each-removal: false # 默认 false，只输出每名玩家汇总；排查时可临时开启。
     # NBT 中遇到服务器当前注册表不存在的附魔时，允许的最高等级。
     unknown-enchant-max-level: 10 # 默认 10；例如未知附魔 32767 级仍会被识别为 32K。
+
+# 更新检查与自动安装；检查任务异步执行，不会阻塞主线程。
+updates: # 更新检查配置根节点。
+  # 是否自动检查 GitHub Releases 中的新版本；发现更新时会在控制台输出提示。
+  enabled: true # 默认 true；离线服务器或不需要联网检查时可设为 false。
+  # GitHub 仓库，格式为 owner/repo；发布版本号需要大于当前插件版本。
+  repository: "xiaobai-funnetwork/LeavesAntiIllegal" # 示例：可改为你的 fork 仓库。
+  # 两次自动检查之间的间隔小时数，最小 1。
+  check-interval-hours: 6 # 默认 6 小时；GitHub API 有访问频率限制，不建议设置过小。
+  # 启动后首次检查的延迟秒数，最小 5。
+  check-delay-seconds: 60 # 默认 60 秒，避免和启动流程争抢网络与磁盘。
+  # 是否在控制台输出更新提示。
+  notify-console: true # 默认 true。
+  # 是否向拥有 antiillegal.notify 权限的在线管理员发送更新提示。
+  notify-admins: true # 默认 true。
+  # 是否自动下载并替换当前插件 JAR；替换成功后在下次启动生效。
+  auto-install: false # 默认 false；启用前请先备份服务器并确认下载源可信。
+  # 是否在自动安装成功后重启服务器；只有 auto-install 成功时才会执行。
+  auto-restart: false # 默认 false；面板或启动脚本必须支持在停止后自动拉起。
+  # 重启前等待秒数，用于提示玩家；最低 10 秒。
+  restart-delay-seconds: 60 # 默认 60 秒。
+  # 可选重启命令；留空表示调用 Bukkit.shutdown()。
+  # 如果面板提供重启命令，可填写 "restart"；独立开服请使用启动脚本或进程守护。
+  restart-command: "" # 示例："restart"。
+  # 安装前是否备份当前 JAR 到插件数据目录的 updates/backups。
+  backup-before-install: true # 默认 true；强烈建议保持开启。
+  # 访问 GitHub API 和下载文件的超时秒数，最小 5。
+  request-timeout-seconds: 15 # 默认 15 秒。
 
 # 以下为所有扫描器共用的物品判定规则。
 # 是否检测超过附魔正常上限的“32K”物品。

@@ -4,6 +4,7 @@ import dev.leavesantiillegal.ItemChecker;
 import dev.leavesantiillegal.LeavesAntiIllegalPlugin;
 import dev.leavesantiillegal.scanner.LoadedContainerScanner;
 import dev.leavesantiillegal.scanner.OfflinePlayerDataScanner;
+import dev.leavesantiillegal.update.UpdateChecker;
 import java.util.List;
 import java.util.Locale;
 import org.bukkit.Bukkit;
@@ -40,9 +41,19 @@ public final class AntiIllegalCommand implements CommandExecutor, TabCompleter {
             case "scan" -> runScan(sender, args);
             case "check" -> runCheck(sender);
             case "status" -> sendStatus(sender);
+            case "update" -> runUpdateCheck(sender);
             default -> sendHelp(sender);
         }
         return true;
+    }
+
+    private void runUpdateCheck(CommandSender sender) {
+        UpdateChecker updateChecker = plugin.getUpdateChecker();
+        if (updateChecker == null) {
+            sender.sendMessage(LeavesAntiIllegalPlugin.colorize("&c[更新] 更新检查尚未初始化"));
+            return;
+        }
+        updateChecker.checkNow(sender);
     }
 
     private void runScan(CommandSender sender, String[] args) {
@@ -116,6 +127,13 @@ public final class AntiIllegalCommand implements CommandExecutor, TabCompleter {
                             + "，移除 " + offlineScanner.getRemovedItems() + ")"
             ));
         }
+        UpdateChecker updateChecker = plugin.getUpdateChecker();
+        if (updateChecker != null) {
+            sender.sendMessage(LeavesAntiIllegalPlugin.colorize(
+                    "&e更新检查: &f" + onOff(updateChecker.isEnabled())
+                            + " &7(状态 " + (updateChecker.isChecking() ? "检查中" : "空闲") + ")"
+            ));
+        }
         sender.sendMessage(LeavesAntiIllegalPlugin.colorize(
                 "&e32K / 耐久 / 堆叠 / 属性: &f"
                         + onOff(plugin.getConfig().getBoolean("check-overpowered-enchants", true)) + " / "
@@ -131,6 +149,7 @@ public final class AntiIllegalCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(LeavesAntiIllegalPlugin.colorize("&e/antiillegal scan [玩家] &7- 扫描全部或指定在线玩家"));
         sender.sendMessage(LeavesAntiIllegalPlugin.colorize("&e/antiillegal check &7- 检查主手物品"));
         sender.sendMessage(LeavesAntiIllegalPlugin.colorize("&e/antiillegal status &7- 查看扫描器统计"));
+        sender.sendMessage(LeavesAntiIllegalPlugin.colorize("&e/antiillegal update &7- 立即检查插件更新"));
     }
 
     private String onOff(boolean enabled) {
@@ -149,7 +168,7 @@ public final class AntiIllegalCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length == 1) {
             String prefix = args[0].toLowerCase(Locale.ROOT);
-            return List.of("reload", "scan", "check", "status").stream()
+            return List.of("reload", "scan", "check", "status", "update").stream()
                     .filter(option -> option.startsWith(prefix))
                     .toList();
         }

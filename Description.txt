@@ -1,4 +1,12 @@
-## 3.1.2
+## 3.2.0
+
+### 新增 / Features
+
+- 新增 GitHub Releases 更新检查：默认每 6 小时异步检查一次，发现新版本时在控制台输出提示，并可通知拥有 `antiillegal.notify` 权限的在线管理员。
+- 新增 `/antiillegal update` 命令，可手动立即检查更新。
+- 新增可选的自动安装与自动重启：可自动下载并校验发布 JAR、备份当前 JAR、替换插件并在配置的延迟后重启服务器。`auto-install` 和 `auto-restart` 默认关闭。
+- Added GitHub Releases update checks with console notifications, admin notifications, and a manual `/antiillegal update` command.
+- Added optional auto-install and auto-restart. The downloaded JAR is validated, the current JAR is backed up, and the server restarts after the configured delay. Both options are disabled by default.
 
 ### 修复 / Fixes
 
@@ -8,6 +16,15 @@
 - Fix items unobtainable in vanilla survival bypassing detection. Technical/block-only materials are now rejected via `Material.isItem()`, and creative-only items such as `TRIAL_SPAWNER` and `VAULT` are blocked by default.
 - Fix malformed offline item entries with a missing `id` bypassing the scanner.
 - Added `check-unobtainable-materials` and `unobtainable-materials` configuration options.
+
+### 更新说明 / Update Notes
+
+- `updates.auto-install` 与 `updates.auto-restart` 默认 `false`。启用前请备份服务器，并确认下载源可信。
+- 自动安装会替换当前插件 JAR；Linux 通常可直接替换，Windows 正在运行时会锁定 JAR，此时新版本会保留在 `plugins/LeavesAntiIllegal/updates/`，需要在停服后手动替换。
+- 自动重启留空 `updates.restart-command` 时调用 `Bukkit.shutdown()`，需要面板、启动脚本或进程守护负责在停止后重新拉起服务器。
+- `auto-install` and `auto-restart` are disabled by default. Back up the server and trust the download source before enabling them.
+- On Windows the running JAR may be locked; the downloaded JAR is then kept under `plugins/LeavesAntiIllegal/updates/` for manual replacement while the server is stopped.
+- With an empty `updates.restart-command`, the plugin calls `Bukkit.shutdown()`. A panel, startup script, or process supervisor must start the server again.
 
 ### 兼容性 / Compatibility
 

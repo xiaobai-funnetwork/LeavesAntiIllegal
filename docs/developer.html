@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LeavesAntiIllegal 3.1.2 架构、线程、构建与扩展文档">
-  <title>开发者文档 | LeavesAntiIllegal 3.1.2</title>
+  <meta name="description" content="LeavesAntiIllegal 3.2.0 架构、线程、构建与扩展文档">
+  <title>开发者文档 | LeavesAntiIllegal 3.2.0</title>
   <link rel="icon" href="assets/leaves-logo.png">
   <link rel="stylesheet" href="assets/docs.css">
   <style>
@@ -18,7 +18,7 @@
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="index.html" aria-label="返回文档首页">
       <img src="assets/leaves-logo.png" alt="Leaves 标识" width="42" height="42">
-      <span><strong>LeavesAntiIllegal</strong><span>开发者文档 · 3.1.2</span></span>
+      <span><strong>LeavesAntiIllegal</strong><span>开发者文档 · 3.2.0</span></span>
     </a>
     <div class="search-wrap">
       <label for="doc-search">筛选本文档</label>
@@ -112,6 +112,8 @@
               <tr><td>注册表快照、OP 与世界目录获取</td><td><span class="tag sync">主线程</span></td><td>避免在异步任务访问 Bukkit 全局状态。</td></tr>
               <tr><td>目录枚举与 <code>.dat</code> 解析</td><td><span class="tag async">异步</span></td><td>文件系统和压缩 NBT 可能阻塞。</td></tr>
               <tr><td>备份、临时文件、原子替换</td><td><span class="tag async">异步</span> <span class="tag file">文件锁域</span></td><td>按玩家 UUID 串行，避开主线程。</td></tr>
+              <tr><td>GitHub 更新检查与 JAR 下载</td><td><span class="tag async">异步</span></td><td>网络和磁盘操作不得占用主线程。</td></tr>
+              <tr><td>更新通知与重启调度</td><td><span class="tag sync">主线程</span></td><td>Bukkit 玩家消息、调度器和 shutdown 归主线程。</td></tr>
               <tr><td>在线人数计数与保护表读取</td><td><span class="tag async">可跨线程</span></td><td>使用并发集合、volatile 快照与原子类型。</td></tr>
             </tbody>
           </table>
@@ -238,6 +240,7 @@
             <tbody>
               <tr><td><code>LeavesAntiIllegalPlugin.java</code></td><td>生命周期、任务编排、规则快照、玩家数据保护</td><td>全部模块</td></tr>
               <tr><td><code>Metrics.java</code></td><td>bStats状态上报功能类</td><td>主类</td></tr>
+              <tr><td><code>update/UpdateChecker.java</code></td><td>GitHub 版本检查、下载校验、JAR 替换与重启调度</td><td>主类、命令、Gson</td></tr>
               <tr><td><code>ItemChecker.java</code></td><td>在线 ItemStack/Inventory 判定、递归与通知</td><td>监听器、两个扫描器</td></tr>
               <tr><td><code>listener/PlayerListener.java</code></td><td>玩家事件和登录/退出保护</td><td>主类、ItemChecker</td></tr>
               <tr><td><code>listener/InventoryListener.java</code></td><td>库存交互拦截与开关库存检查</td><td>ItemChecker</td></tr>
@@ -257,6 +260,7 @@
 ├── command.AntiIllegalCommand
 ├── listener.InventoryListener
 ├── listener.PlayerListener
+├── update.UpdateChecker
 └── scanner
     ├── LoadedContainerScanner
     ├── NbtItemChecker
@@ -272,11 +276,11 @@
           <div class="code-toolbar"><span>多版本构建</span><button class="copy-button" type="button" data-copy-target="build-commands">复制</button></div>
           <pre id="build-commands"><code># 发布基线
 mvn clean package
-# => plugin/target/LeavesAntiIllegal-3.1.2.jar
+# => plugin/target/LeavesAntiIllegal-3.2.0.jar
 
 # 兼容 1.20 - 26.2 的统一产物
 mvn clean package
-# => plugin/target/LeavesAntiIllegal-3.1.2.jar</code></pre>
+# => plugin/target/LeavesAntiIllegal-3.2.0.jar</code></pre>
         </div>
         <div class="table-wrap">
           <table>
@@ -284,6 +288,7 @@ mvn clean package
             <tbody>
               <tr><td><code>org.spigotmc:spigot-api:1.20.1</code></td><td><code>provided</code></td><td>由服务器提供，不打入 JAR。</td></tr>
               <tr><td><code>com.github.Querz:NBT:6.1</code></td><td>compile</td><td>shade 到 JAR，并重定位为 <code>dev.leavesantiillegal.lib.querz</code>。</td></tr>
+              <tr><td><code>com.google.code.gson:gson:2.10.1</code></td><td>compile</td><td>shade 到 JAR，并重定位为 dev.leavesantiillegal.lib.gson。</td></tr>
             </tbody>
           </table>
         </div>
@@ -351,27 +356,28 @@ public class ExamplePlugin extends JavaPlugin {
           <li>默认构建通过 Spigot Bukkit API 1.20.1 编译。</li>
           <li>同一份 Java 17 字节码面向 1.20 至 26.2 的 Bukkit API 兼容服务端运行。</li>
           <li>JAR 内 <code>plugin.yml</code> 的 name、version、main 与 Maven 坐标一致。</li>
-          <li>JAR 不包含 Bukkit API，但包含已重定位的 Querz NBT 类和版本实现。</li>
+          <li>JAR 不包含 Bukkit API，但包含已重定位的 Querz NBT、Gson 类和版本实现。</li>
           <li>默认 <code>config.yml</code> 能被 SnakeYAML 解析，且关键扫描器默认开启。</li>
           <li>合成 NBT 覆盖材料黑名单、32K 附魔、堆叠、属性、现代/旧版嵌套容器。</li>
           <li>不可获得物品判定覆盖 Material.isItem() 技术方块与 TRIAL_SPAWNER/VAULT 创造专属清单。</li>
+          <li>更新检查覆盖版本比较、下载 JAR 校验、备份与重启策略。</li>
           <li>静态文档在桌面与移动视口无横向正文溢出，搜索、目录和复制按钮可用。</li>
           <li>在隔离的 1.20、1.21 和 26.2 测试服完成启动、重载、玩家扫描、容器扫描和离线备份恢复。</li>
         </ul>
         <div class="callout"><strong>发布产物选择</strong>发布以 Bukkit API 1.20.1 编译的统一产物。不要直接调用某个核心的私有类；若未来 Bukkit API 删除或改变公共方法，应通过反射适配或拆分版本适配层。</div>
         <div class="code-block">
           <div class="code-toolbar"><span>发布前快速检查</span><button class="copy-button" type="button" data-copy-target="release-check">复制</button></div>
-          <pre id="release-check"><code>jar tf plugin/target/LeavesAntiIllegal-3.1.2.jar
-unzip -p plugin/target/LeavesAntiIllegal-3.1.2.jar plugin.yml
-unzip -p plugin/target/LeavesAntiIllegal-3.1.2.jar config.yml
-sha256sum plugin/target/LeavesAntiIllegal-3.1.2.jar</code></pre>
+          <pre id="release-check"><code>jar tf plugin/target/LeavesAntiIllegal-3.2.0.jar
+unzip -p plugin/target/LeavesAntiIllegal-3.2.0.jar plugin.yml
+unzip -p plugin/target/LeavesAntiIllegal-3.2.0.jar config.yml
+sha256sum plugin/target/LeavesAntiIllegal-3.2.0.jar</code></pre>
         </div>
       </section>
     </article>
 
     <footer class="doc-footer">
       <div class="doc-footer-inner">
-        <span>LeavesAntiIllegal 3.1.2 · 开发者文档</span>
+        <span>LeavesAntiIllegal 3.2.0 · 开发者文档</span>
         <span>最后更新：2026-12-11 · API 来源见 <a href="https://github.com/LeavesMC/Leaves">Leaves 官方仓库</a></span>
       </div>
     </footer>

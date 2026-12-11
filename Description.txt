@@ -1,1 +1,16 @@
-Fix some bug
+## 3.1.2
+
+### 修复 / Fixes
+
+- 修复 NBT 编辑器生成的“原版无法获得”物品未被检测的问题。现在会自动拦截没有物品形态的技术方块（传送门、液体、火、作物方块等），并默认禁用 `TRIAL_SPAWNER`、`VAULT` 等创造专属物品。
+- 修复离线玩家数据中缺少 `id` 的畸形物品条目可绕过扫描的问题。
+- 新增 `check-unobtainable-materials` 与 `unobtainable-materials` 配置项，可按服务器玩法调整。
+- Fix items unobtainable in vanilla survival bypassing detection. Technical/block-only materials are now rejected via `Material.isItem()`, and creative-only items such as `TRIAL_SPAWNER` and `VAULT` are blocked by default.
+- Fix malformed offline item entries with a missing `id` bypassing the scanner.
+- Added `check-unobtainable-materials` and `unobtainable-materials` configuration options.
+
+### 兼容性 / Compatibility
+
+- Minecraft 1.20 - 26.2, Java 17+.
+- 现有 `config.yml` 无需迁移；缺少新配置时自动使用安全默认值。
+- Existing `config.yml` files require no migration; safe defaults apply when the new keys are missing.

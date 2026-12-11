@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LeavesAntiIllegal 3.1.1 服主安装、配置、迁移与恢复手册">
+  <meta name="description" content="LeavesAntiIllegal 3.1.2 服主安装、配置、迁移与恢复手册">
   <title>服主手册 | LeavesAntiIllegal</title>
   <link rel="icon" href="assets/leaves-logo.png">
   <link rel="stylesheet" href="assets/docs.css">
@@ -50,8 +50,8 @@
         <div class="meta-strip" aria-label="兼容信息">
           <span class="meta-item ok">Minecraft 1.20 - 26.2</span>
           <span class="meta-item">Java 17+</span>
-          <span class="meta-item">配置版本 3</span>
-          <span class="meta-item">插件版本 3.1.1</span>
+          <span class="meta-item">配置版本 4</span>
+          <span class="meta-item">插件版本 3.1.2</span>
         </div>
       </div>
     </header>
@@ -80,7 +80,7 @@
         <ol class="step-list">
           <li><strong>停止服务器并做世界备份</strong>至少保留所有世界目录和现有 <code>plugins/</code>。</li>
           <li><strong>检查 Java 与核心</strong>使用 Java 17 或更高版本，核心版本为 Minecraft 1.20 至 26.2 的 Bukkit API 兼容服务端。</li>
-          <li><strong>放入插件</strong>将 <code>LeavesAntiIllegal-3.1.1.jar</code> 放到服务器 <code>plugins/</code>。</li>
+          <li><strong>放入插件</strong>将 <code>LeavesAntiIllegal-3.1.2.jar</code> 放到服务器 <code>plugins/</code>。</li>
           <li><strong>启动一次</strong>等待生成 <code>plugins/LeavesAntiIllegal/config.yml</code>，确认控制台出现启用日志。</li>
           <li><strong>先做演练</strong>把离线扫描的 <code>dry-run</code> 改成 <code>true</code>，重载后观察一个低峰窗口。</li>
         </ol>
@@ -104,7 +104,7 @@
         <p>项目名、插件名、主类和 Java 包均已更改。Bukkit 会因此使用新的数据目录，旧配置不会自动进入新插件。</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>项目</th><th>旧版</th><th>3.1.1</th></tr></thead>
+            <thead><tr><th>项目</th><th>旧版</th><th>3.1.2</th></tr></thead>
             <tbody>
               <tr><td>插件名</td><td><code>FoliaAntiIllegal</code></td><td><code>LeavesAntiIllegal</code></td></tr>
               <tr><td>数据目录</td><td><code>plugins/FoliaAntiIllegal/</code></td><td><code>plugins/LeavesAntiIllegal/</code></td></tr>
@@ -118,7 +118,7 @@
           <li><strong>移走旧 JAR</strong>保留旧数据目录作为参考，但不要让旧插件再次加载。</li>
           <li><strong>让新版本生成配置</strong>新配置包含 2.0.0以及更高版本 的全部字段和逐行中文注释。</li>
           <li><strong>逐项合并业务规则</strong>迁移 <code>banned-materials</code>、附魔/属性阈值、白名单和自定义消息。</li>
-          <li><strong>演练后启用写回</strong>不要直接用旧配置覆盖配置版本 3。</li>
+          <li><strong>演练后启用写回</strong>不要直接用旧配置覆盖配置版本 4。</li>
         </ol>
         <div class="callout danger">
           <strong>同名配置不代表结构相同</strong>
@@ -194,6 +194,8 @@
             <thead><tr><th>配置</th><th>用途</th><th>容易误伤的场景</th></tr></thead>
             <tbody>
               <tr><td><code>banned-materials</code></td><td>直接禁止材料</td><td><code>PLAYER_HEAD</code>、刷怪笼等合法玩法。</td></tr>
+              <tr><td><code>check-unobtainable-materials</code></td><td>自动禁止原版无法获得的物品</td><td>自定义菜单或技术服需要非标准物品时。</td></tr>
+              <tr><td><code>unobtainable-materials</code></td><td>补充创造专属材料</td><td>默认包含 TRIAL_SPAWNER、VAULT；可按玩法增删。</td></tr>
               <tr><td><code>check-unbreakable</code></td><td>禁止不可破坏标记</td><td>任务物品、菜单物品、特殊工具。</td></tr>
               <tr><td><code>custom-enchant-limits</code></td><td>覆盖单个附魔上限</td><td>自定义附魔或刻意放宽的原版附魔。</td></tr>
               <tr><td><code>attribute-limits</code></td><td>按绝对值限制七类属性</td><td>RPG 装备、负属性平衡道具。</td></tr>
@@ -333,6 +335,7 @@
           <li>旧 FoliaAntiIllegal JAR 已移除，没有重复加载。</li>
           <li>已从新配置出发逐项合并规则，而非覆盖整个文件。</li>
           <li>已检查 <code>PLAYER_HEAD</code>、不可破坏物品、自定义附魔和 RPG 属性。</li>
+          <li>已开启原版不可获得物品检测，并核对 TRIAL_SPAWNER、VAULT 等创造专属材料。</li>
           <li>离线扫描已用 <code>dry-run: true</code> 完成一次演练。</li>
           <li>低峰窗口、时区、在线人数阈值和磁盘批次符合本服情况。</li>
           <li><code>backup-before-write</code> 保持开启，并验证过单玩家恢复流程。</li>
@@ -353,7 +356,7 @@
     <footer class="doc-footer">
       <div class="doc-footer-inner">
         <span>LeavesAntiIllegal· 服主手册</span>
-        <span>最后更新：2026-08-15 · 官方核心资料见 <a href="https://docs.leavesmc.org/">Leaves 文档</a></span>
+        <span>最后更新：2026-12-11 · 官方核心资料见 <a href="https://docs.leavesmc.org/">Leaves 文档</a></span>
       </div>
     </footer>
   </main>

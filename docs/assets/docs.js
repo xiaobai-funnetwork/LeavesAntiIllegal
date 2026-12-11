@@ -39,10 +39,11 @@
   };
 
   Object.assign(translations['zh-CN'], {
-    '文档中心 | LeavesAntiIllegal 3.1.1': 'Documentation | LeavesAntiIllegal 3.1.1',
+    '文档中心 | LeavesAntiIllegal 3.1.2': 'Documentation | LeavesAntiIllegal 3.1.2',
     'LeavesAntiIllegal文档中心：服主部署手册与开发者技术参考': 'LeavesAntiIllegal documentation: server administration and developer references',
     '从部署到扩展，快速了解 LeavesAntiIllegal': 'Learn LeavesAntiIllegal from deployment to extension',
     '面向 Leaves 1.21.10 / 1.21.11 的违禁物品扫描插件，覆盖在线玩家、已加载容器与离线玩家数据。': 'An illegal-item scanner for Leaves 1.21.10 / 1.21.11, covering online players, loaded containers, and offline player data.',
+    '面向 Minecraft 1.20 至 26.2 Bukkit API 服务端的违禁物品扫描插件，覆盖在线玩家、已加载容器与离线玩家数据，并识别原版生存无法获得的物品。': 'An illegal-item scanner for Minecraft 1.20 through 26.2 Bukkit API servers, covering online players, loaded containers, and offline player data, including items unobtainable in vanilla survival.',
     '开始部署': 'Start deployment', '查看架构': 'View architecture', '四条检测链路': 'Four detection paths',
     '实时事件': 'Real-time events', '拾取、点击、换手、交互与玩家加入。': 'Pickup, clicks, hand swaps, interaction, and player joins.',
     '在线定时': 'Online schedule', '背包、盔甲、副手、光标与末影箱。': 'Inventory, armor, off-hand, cursor, and ender chest.',
@@ -56,12 +57,12 @@
     '先演练离线扫描': 'Practice offline scanning first', '首次部署建议启用': 'Enable', '确认日志后再写回。': 'and only write changes after reviewing the logs.',
     '输出': 'Output', '需要 1.21.11 兼容编译？': 'Need a 1.21.11 compatibility build?', '项目与上游资源': 'Project resources',
     '功能、安装与迁移概览': 'Features, installation, and migration overview', '核心安装与运行参考': 'Server installation and runtime reference', 'API 与上游源码': 'API and upstream source',
-    'LeavesAntiIllegal 3.1.1 · 文档中心': 'LeavesAntiIllegal 3.1.1 · Documentation', '最后更新：2026-08-15': 'Last updated: 2026-08-15',
+    'LeavesAntiIllegal 3.1.2 · 文档中心': 'LeavesAntiIllegal 3.1.2 · Documentation', '最后更新：2026-12-11': 'Last updated: 2026-12-11',
 
-    '服主手册 | LeavesAntiIllegal': 'Server Owner Guide | LeavesAntiIllegal', 'LeavesAntiIllegal 3.1.1 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.1 server installation, configuration, migration, and recovery guide',
+    '服主手册 | LeavesAntiIllegal': 'Server Owner Guide | LeavesAntiIllegal', 'LeavesAntiIllegal 3.1.2 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.2 server installation, configuration, migration, and recovery guide',
     '运维参考 / Server owner guide': 'Operations reference / Server owner guide', 'LeavesAntiIllegal 服主手册': 'LeavesAntiIllegal Server Owner Guide',
     '用于部署、配置和维护 Leaves 1.21.10 / 1.21.11 上的在线玩家、已加载容器与离线玩家数据扫描。': 'Deploy, configure, and maintain online-player, loaded-container, and offline-player scanning on Leaves 1.21.10 / 1.21.11.',
-    '配置版本 3': 'Config version 3', '插件版本 3.1.1': 'Plugin version 3.1.1', '共 12 个章节': '12 sections',
+    '配置版本 4': 'Config version 4', '插件版本 3.1.2': 'Plugin version 3.1.2', '共 12 个章节': '12 sections',
     '没有匹配的章节，请尝试材料名、配置键或命令。': 'No matching sections. Try a material name, configuration key, or command.',
     '先确认运行环境': 'Confirm the runtime environment', '此版本只以 Leaves 的标准 Bukkit 主线程模型为目标，不再使用 Folia 区域调度器。插件已分别通过 Leaves 1.21.10 与 1.21.11 API 编译，服务器必须使用 Java 21。': 'This version targets the standard Bukkit main-thread model and no longer uses Folia region schedulers. The plugin was compiled against Leaves 1.21.10 and 1.21.11 APIs, and the server must run Java 21.',
     '在线数据': 'Online data', '背包、盔甲、副手、光标和末影箱。': 'Inventory, armor, off-hand, cursor, and ender chest.',
@@ -83,6 +84,9 @@
     '第一阶段：只观察离线数据': 'Phase 1: observe offline data only', '第二阶段：核对误报': 'Phase 2: review false positives', '第三阶段：调整白名单和规则': 'Phase 3: adjust allowlists and rules', '第四阶段：启用离线写回': 'Phase 4: enable offline write-back',
     '扫描器如何覆盖物品': 'How scanners cover items', '来源': 'Source', '包含': 'Includes', '不会做什么': 'Does not do', '在线玩家': 'Online players', '方块容器': 'Block containers', '实体容器': 'Entity containers', '离线文件': 'Offline files',
     '关键配置怎么选': 'Choosing key settings', '发行包中的': 'The release package\'s', '扫描节奏': 'Scan cadence', '配置键': 'Configuration key', '默认': 'Default', '建议': 'Recommendation', '判定规则': 'Detection rules', '配置': 'Setting', '用途': 'Purpose', '容易误伤的场景': 'Common false-positive cases',
+    '自动禁止原版无法获得的物品': 'Automatically reject items unobtainable in vanilla', '自定义菜单或技术服需要非标准物品时。': 'When custom menus or technical servers need non-standard items.',
+    '补充创造专属材料': 'Add creative-only materials', '默认包含 TRIAL_SPAWNER、VAULT；可按玩法增删。': 'Includes TRIAL_SPAWNER and VAULT by default; add or remove entries as needed.',
+    '已开启原版不可获得物品检测，并核对 TRIAL_SPAWNER、VAULT 等创造专属材料。': 'Enabled unobtainable-item detection and reviewed creative-only materials such as TRIAL_SPAWNER and VAULT.',
     '重载会重启全部扫描器': 'Reload restarts all scanners', '修改后执行': 'Run', '不需要重启服务器。': 'A server restart is not required.', '低峰扫描的边界与保护': 'Off-peak scan boundaries and protection',
     '窗口控制': 'Window control', '负载控制': 'Load control', '文件保护': 'File protection', '推荐窗口示例': 'Recommended window example', '每日 03:30 至 05:30，仅在线不超过 2 人': 'Daily 03:30 to 05:30, with no more than 2 online players',
     '命令与权限': 'Commands and permissions', '作用': 'Action', '说明': 'Notes', '权限': 'Permission', '离线扫描还会自动跳过服务器 OP 与 UUID 白名单。': 'Offline scanning also skips server operators and UUID allowlists automatically.',
@@ -90,7 +94,7 @@
     '常见问题': 'Common issues', '插件未加载或显示红色': 'Plugin does not load or appears red', '离线扫描没有启动': 'Offline scanning did not start', '合法物品被删除': 'A legitimate item was removed', '配置重载后没有生效': 'Configuration changes did not take effect after reload',
     '正式上线检查表': 'Production launch checklist', '插件已经注册bStats': 'bStats registration', '数据共享': 'Data sharing', 'LeavesAntiIllegal· 服主手册': 'LeavesAntiIllegal · Server Owner Guide',
 
-    '开发者文档 | LeavesAntiIllegal 3.1.1': 'Developer Guide | LeavesAntiIllegal 3.1.1', '开发者文档 · 3.1.1': 'Developer Guide · 3.1.1', 'LeavesAntiIllegal 开发者文档': 'LeavesAntiIllegal Developer Guide',
+    '开发者文档 | LeavesAntiIllegal 3.1.2': 'Developer Guide | LeavesAntiIllegal 3.1.2', '开发者文档 · 3.1.2': 'Developer Guide · 3.1.2', 'LeavesAntiIllegal 开发者文档': 'LeavesAntiIllegal Developer Guide',
     '说明从 Folia 调度模型迁移到 Leaves/Bukkit 后的模块边界、线程所有权、离线 NBT 写入协议和双版本构建方法。': 'Explains module boundaries, thread ownership, offline NBT write-back, and compatibility builds after migrating from Folia scheduling to Leaves/Bukkit.',
     '兼容契约': 'Compatibility contract', '维度': 'Dimension', '约束': 'Constraint', '实现': 'Implementation', '服务端': 'Server', '线程': 'Threading', '离线 NBT': 'Offline NBT', '插件标识': 'Plugin identity',
     '不是 Folia 双平台插件': 'This is not a dual Folia plugin', '总体架构': 'Architecture', '触发源': 'Triggers', '事件、定时任务、命令、低峰窗口': 'Events, scheduled tasks, commands, off-peak windows', '数据适配': 'Data adapters', '规则判定': 'Rule checks', '处置与审计': 'Remediation and auditing',
@@ -101,7 +105,7 @@
     '已加载容器扫描': 'Loaded container scanning', '离线数据流水线': 'Offline data pipeline', '窗口检查': 'Window check', '主线程快照': 'Main-thread snapshot', '异步批处理': 'Async batch', '事务式写回': 'Transactional write-back',
     'NBT 兼容层': 'NBT compatibility layer', '语义': 'Meaning', '现代字段': 'Modern field', '旧字段': 'Legacy field', '规则快照与判定顺序': 'Rule snapshot and check order',
     '材料黑名单': 'Material blacklist', '附魔等级': 'Enchantment level', '耐久': 'Durability', '堆叠': 'Stack size', '属性': 'Attributes', '不可破坏': 'Unbreakable', '源码索引': 'Source map', '职责': 'Responsibility', '主要协作者': 'Main collaborators',
-    '构建与依赖': 'Build and dependencies', '发布行为': 'Release behavior', '扩展时必须保留的约束': 'Constraints to preserve when extending', '增加一种在线判定': 'Add an online check', '增加一种扫描来源': 'Add a scan source', '修改离线写回': 'Modify offline write-back', 'bStats上报': 'bStats reporting', '按照bStats要求添加相关内容': 'Add the required bStats integration', '验证与发布': 'Verification and release', '最后更新：2026-08-15 · API 来源见': 'Last updated: 2026-08-15 · API source:', 'LeavesAntiIllegal 3.1.1 · 开发者文档': 'LeavesAntiIllegal 3.1.1 · Developer Guide',
+    '构建与依赖': 'Build and dependencies', '发布行为': 'Release behavior', '扩展时必须保留的约束': 'Constraints to preserve when extending', '增加一种在线判定': 'Add an online check', '增加一种扫描来源': 'Add a scan source', '修改离线写回': 'Modify offline write-back', 'bStats上报': 'bStats reporting', '按照bStats要求添加相关内容': 'Add the required bStats integration', '验证与发布': 'Verification and release', '最后更新：2026-12-11 · API 来源见': 'Last updated: 2026-12-11 · API source:', 'LeavesAntiIllegal 3.1.2 · 开发者文档': 'LeavesAntiIllegal 3.1.2 · Developer Guide',
     '离线扫描、已加载容器、低峰窗口和文件保护均是新版字段。直接覆盖会让缺失项回落到代码默认值，但你会失去完整注释，也不便于审计实际行为。': 'Offline scanning, loaded containers, off-peak windows, and file protection are new settings. Replacing the file directly falls back to code defaults for missing fields and removes the comments needed to audit behavior.',
     '嵌套扫描默认最多 3 层，覆盖潜影盒、带库存的方块状态物品和收纳袋。增加深度会提高恶意复杂 NBT 的处理成本。': 'Nested scanning is limited to three levels by default and covers shulker boxes, block-state inventory items, and bundles. Increasing the depth raises the cost of processing complex malicious NBT.',
     '发行包中的': 'The release package\'s', '已为每个节点、字段和列表项提供中文解释、默认值与示例。以下是运维时最常调整的参数。': 'documents every node, field, and list item with defaults and examples. The following settings are adjusted most often.',
@@ -131,10 +135,11 @@
     '增加一种在线判定': 'Add an online check', '把阈值读入': 'Read thresholds into', '的构造快照，不要在每件物品上反复查 YAML。': 'constructor snapshots instead of reading YAML for every item.', '返回可审计的中文原因': 'return an auditable reason', '若离线也应生效': 'if it should also apply offline', '增加等价格式解析和合成 NBT 测试。': 'add equivalent-format parsing and synthetic NBT tests.',
     '批次必须有上限与配置开关，不能一次遍历全服所有对象。': 'Batches need limits and a configuration switch; never traverse every server object at once.', '复用': 'Reuse', '保持通知和统计一致。': 'to keep notifications and metrics consistent.', '任何异常都必须清理临时文件，且不能推进成功日期。': 'Every exception must clean up temporary files and must not advance the success date.', '不得异步调用玩家、世界、注册表或插件管理器的活状态。': 'Never access live players, worlds, registries, or the plugin manager asynchronously.',
     'JAR 内': 'Inside the JAR,', '的 name、version、main 与 Maven 坐标一致。': 'name, version, and main match the Maven coordinates.', '默认': 'The default', '能被 SnakeYAML 解析，且关键扫描器默认开启。': 'can be parsed by SnakeYAML and the key scanners are enabled by default.', '合成 NBT 覆盖材料黑名单、32K 附魔、堆叠、属性、现代/旧版嵌套容器。': 'Synthetic NBT tests cover material blacklists, extreme enchantments, stack size, attributes, and modern/legacy nested containers.', '发布产物选择': 'Release artifact choice',
+    '不可获得物品判定覆盖 Material.isItem() 技术方块与 TRIAL_SPAWNER/VAULT 创造专属清单。': 'Unobtainable-item checks cover block-only technical materials via Material.isItem() and the TRIAL_SPAWNER/VAULT creative-only list.',
     'Leaves 1.21.10 / 1.21.11': 'Leaves 1.21.10 / 1.21.11', 'Java 21': 'Java 21', 'Maven': 'Maven', 'Querz NBT 6.1': 'Querz NBT 6.1',
     '把 JAR 放入': 'Put the JAR in', '启动一次服务器。': 'Start the server once.', '首次部署建议启用': 'For the first deployment, enable', '确认日志后再写回。': 'and write changes only after reviewing the logs.',
     '在一次离线全量扫描成功结束后生成，用于记录最近完成日期，避免同一天重复遍历。': 'is created after a successful full offline scan to record the latest completion date and prevent duplicate scans on the same day.',
-    '新配置包含 2.0.0以及更高版本 的全部字段和逐行中文注释。': 'The new configuration contains all fields from version 2.0.0 and later, with line-by-line comments.', '迁移': 'Migrate', '附魔/属性阈值、白名单和自定义消息。': 'enchantment and attribute limits, allowlists, and custom messages.', '不要直接用旧配置覆盖配置版本 3。': 'Do not overwrite config version 3 with the old configuration.',
+    '新配置包含 2.0.0以及更高版本 的全部字段和逐行中文注释。': 'The new configuration contains all fields from version 2.0.0 and later, with line-by-line comments.', '迁移': 'Migrate', '附魔/属性阈值、白名单和自定义消息。': 'enchantment and attribute limits, allowlists, and custom messages.', '不要直接用旧配置覆盖配置版本 4。': 'Do not overwrite config version 4 with the old configuration.',
     '离线扫描、已加载容器、低峰窗口和文件保护均是新版字段。': 'Offline scanning, loaded containers, off-peak windows, and file protection are new fields.', '直接覆盖会让缺失项回落到代码默认值，但你会失去完整注释，也不便于审计实际行为。': 'A direct replacement falls back to code defaults for missing fields and removes the complete comments needed to audit behavior.',
     '在线与容器扫描仍会正常移除。': 'Online and container scans will still remove items normally.', '重点检查不可破坏物品、玩家头颅、自定义属性装备和插件附魔。': 'Pay special attention to unbreakable items, player heads, custom-attribute equipment, and plugin enchantments.', '合法运营道具应从禁止材料中删除或放宽对应检测项，不要长期给普通玩家绕过权限。': 'Remove legitimate operational items from the banned-material list or relax the relevant check; do not grant bypass permission to ordinary players permanently.', '保持': 'Keep', '把': 'set', '否则大量历史违规可能显著增加日志量。': 'otherwise a large number of historical violations may greatly increase log volume.',
     '默认每 100 tick 扫描玩家库存。': 'Scan player inventories every 100 ticks by default.', '默认每 200 tick 处理 16 个区块。': 'Process 16 chunks every 200 ticks by default.', '按窗口和在线人数处理 playerdata。': 'Process playerdata according to the time window and online count.',
@@ -151,7 +156,7 @@
     'NbtItemChecker': 'NbtItemChecker', '是离线格式适配器。它与': 'is the offline format adapter. It reads the same configuration as', '读取同一份配置，但不在异步线程调用 Bukkit 实体/世界 API；构造时在主线程把材料与附魔注册表快照成普通集合。': 'but never calls Bukkit entity/world APIs asynchronously; it snapshots materials and enchantment registries into ordinary collections on the main thread.', '区块和实体生命周期归服务端主线程。': 'Chunk and entity lifecycles belong to the server main thread.', '避免在异步任务访问 Bukkit 全局状态。': 'Avoid accessing global Bukkit state from async tasks.', '文件系统和压缩 NBT 可能阻塞。': 'File systems and compressed NBT may block.', '按玩家 UUID 串行，避开主线程。': 'Serialized by player UUID away from the main thread.', '使用并发集合、volatile 快照与原子类型。': 'Uses concurrent collections, volatile snapshots, and atomic types.',
     '本版的世界、实体和库存操作按 Leaves/Bukkit 单主线程约束实现。若以后重新切换 Folia，需要恢复区域与实体调度设计，不能只修改': 'This release uses the Leaves/Bukkit single-main-thread contract for world, entity, and inventory operations. Supporting Folia again requires region and entity scheduling; changing only',
     '至少保留所有世界目录和现有': 'Keep all world directories and the existing', '将': 'Move', '放到服务器': 'to the server', '等待生成': 'Wait for', '把离线扫描的': 'Set the offline scanner', '改成': 'to', '重载后观察一个低峰窗口。': 'then reload and observe one off-peak window.',
-    '新配置包含 2.0.0以及更高版本 的全部字段和逐行中文注释。': 'The new configuration includes all fields from 2.0.0 and later, with line-by-line comments.', '附魔/属性阈值、白名单和自定义消息。': 'enchantment and attribute limits, allowlists, and custom messages.', '不要直接用旧配置覆盖配置版本 3。': 'Do not overwrite config version 3 with the old configuration.',
+    '新配置包含 2.0.0以及更高版本 的全部字段和逐行中文注释。': 'The new configuration includes all fields from 2.0.0 and later, with line-by-line comments.', '附魔/属性阈值、白名单和自定义消息。': 'enchantment and attribute limits, allowlists, and custom messages.', '不要直接用旧配置覆盖配置版本 4。': 'Do not overwrite config version 4 with the old configuration.',
     '确认后将': 'After verification, set', '恢复为': 'back to', '否则大量历史违规可能显著增加日志量。': 'otherwise historical violations may greatly increase log volume.', '按窗口和在线人数处理 playerdata。': 'Process playerdata by window and online player count.', '标准 UUID': 'a standard UUID',
     '重载会重新读取规则快照、取消旧任务并按新设置启动': 'Reload rereads the rule snapshot, cancels old tasks, and starts with the new settings', '用于判断任务是否启用/运行。': 'to check whether the tasks are enabled or running.', '确保服务器不会同时保存该玩家数据。': 'Ensure the server is not saving this player data at the same time.', '从日志中的世界名和 UUID 找到对应': 'Use the world name and UUID in the log to locate the corresponding', '用': 'Use', '替换': 'to replace', '在线替换': 'Replacing while online',
     '事件检测仍在，但静止库存发现延迟增加。': 'Event detection continues, but finding unchanged inventory items is delayed.', '确认服务端是 Leaves 1.21.10 / 1.21.11，并使用 Java 21。': 'Confirm that the server is Leaves 1.21.10 / 1.21.11 and runs Java 21.', '确认 JAR 名为': 'Confirm that the JAR is named', '没有同时保留旧版 JAR。': 'and that the old JAR is not also present.', '核对': 'Check', '窗口起止、在线人数阈值和最近成功日期。': 'the window times, online-player limit, and last successful date.', '且文件名是标准 UUID。': 'and that the filenames are standard UUIDs.', '从日志读取材料、路径和原因，定位对应规则。': 'Read the material, path, and reason from the log to locate the rule.', '移除': 'remove', '任务物品使用不可破坏标记时关闭': 'If a quest item uses an unbreakable marker, disable', '或重新设计物品。': 'or redesign the item.', '自定义附魔使用': 'For custom enchantments, use', '明确设置允许值。': 'set the permitted value explicitly.', '确认命令返回“配置与全部扫描器已重新加载”。': 'Confirm that the command reports “configuration and all scanners reloaded”.', '验证开关与任务状态。': 'to verify switches and task status.',
@@ -197,10 +202,10 @@
     '依赖': 'Dependency', '范围': 'Scope', '在': 'in', '返回可审计的中文原因，不要直接在规则函数中删除物品。': 'Return an auditable reason; do not delete items directly inside the rule function.', '若离线也应生效，在': 'If it should also apply offline, add it to',
     'Bukkit 活对象必须在主线程获取和修改。': 'Live Bukkit objects must be obtained and modified on the main thread.', '保留“按 UUID 加锁 → 再检查保护 → 备份 → 临时文件 → 原子替换”的顺序。': 'Keep the order: lock by UUID, recheck protection, back up, write a temporary file, and replace atomically.',
     '根据bStats提供的指示，添加了类': 'Following the bStats instructions, add the class', '（主类）的': 'in the main class', '添加上报相关代码': 'and add the reporting code', 'JAR 不包含 Leaves API，但包含已重定位的 Querz NBT 类。': 'The JAR does not include the Leaves API, but it includes relocated Querz NBT classes.',
-    '# 发布基线\nmvn clean package\n# => target/LeavesAntiIllegal-3.1.1.jar\n\n# 1.21.11 兼容编译\nmvn -Pleaves-1.21.11 clean package\n# => target/LeavesAntiIllegal-3.1.1.jar': '# Release baseline\nmvn clean package\n# => target/LeavesAntiIllegal-3.1.1.jar\n\n# 1.21.11 compatibility build\nmvn -Pleaves-1.21.11 clean package\n# => target/LeavesAntiIllegal-3.1.1.jar',
-    'LeavesAntiIllegal 3.1.1 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.1 server installation, configuration, migration, and recovery guide',
+    '# 发布基线\nmvn clean package\n# => target/LeavesAntiIllegal-3.1.2.jar\n\n# 1.21.11 兼容编译\nmvn -Pleaves-1.21.11 clean package\n# => target/LeavesAntiIllegal-3.1.2.jar': '# Release baseline\nmvn clean package\n# => target/LeavesAntiIllegal-3.1.2.jar\n\n# 1.21.11 compatibility build\nmvn -Pleaves-1.21.11 clean package\n# => target/LeavesAntiIllegal-3.1.2.jar',
+    'LeavesAntiIllegal 3.1.2 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.2 server installation, configuration, migration, and recovery guide',
     '配置、备份、命令…': 'Configuration, backups, commands...', '文档目录': 'Documentation contents', '物品扫描覆盖流程': 'Item scanning coverage flow',
-    'LeavesAntiIllegal 3.1.1 架构、线程、构建与扩展文档': 'LeavesAntiIllegal 3.1.1 architecture, threading, build, and extension guide', '线程、NBT、构建…': 'Threading, NBT, builds...',
+    'LeavesAntiIllegal 3.1.2 架构、线程、构建与扩展文档': 'LeavesAntiIllegal 3.1.2 architecture, threading, build, and extension guide', '线程、NBT、构建…': 'Threading, NBT, builds...',
     '插件数据流': 'Plugin data flow', '插件启动流程': 'Plugin startup flow', '离线文件扫描流程': 'Offline file scanning flow'
   });
 
@@ -217,7 +222,7 @@
     '运行与编译均为 17+': 'Runtime and compilation use Java 17+', '以 Spigot API 1.20.1 编译，向前兼容公共 API': 'Compiled against Spigot API 1.20.1 with forward compatibility through the public API',
     '属性检查不依赖核心私有实现，通过 Bukkit 属性键映射阈值，同时接受': 'Attribute checks do not depend on server-private implementations. Limits are mapped through Bukkit attribute keys and also accept',
     'Maven 默认解析 Spigot Bukkit API 1.20.1，使用 Java 17 编译。运行时由 1.20 至 26.2 的兼容服务端提供 Bukkit API，不将服务端 API 打包进插件。': 'Maven resolves Spigot Bukkit API 1.20.1 by default and compiles with Java 17. Compatible servers from 1.20 through 26.2 provide Bukkit at runtime; server APIs are not bundled.',
-    '# 发布基线\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar\n\n# 兼容 1.20 - 26.2 的统一产物\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar': '# Release baseline\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar\n\n# Unified artifact for 1.20 - 26.2\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar',
+    '# 发布基线\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar\n\n# 兼容 1.20 - 26.2 的统一产物\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar': '# Release baseline\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar\n\n# Unified artifact for 1.20 - 26.2\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar',
     '默认构建通过 Spigot Bukkit API 1.20.1 编译。': 'The default build compiles against Spigot Bukkit API 1.20.1.',
     '同一份 Java 17 字节码面向 1.20 至 26.2 的 Bukkit API 兼容服务端运行。': 'The same Java 17 bytecode runs on Bukkit API-compatible servers from 1.20 through 26.2.',
     'JAR 不包含 Bukkit API，但包含已重定位的 Querz NBT 类和版本实现。': 'The JAR does not include the Bukkit API, but includes relocated Querz NBT classes and version implementations.',
@@ -230,14 +235,14 @@
   });
 
   Object.assign(translations['zh-CN'], {
-    '文档中心 | LeavesAntiIllegal 3.1.1': 'Documentation | LeavesAntiIllegal 3.1.1',
-    'LeavesAntiIllegal 3.1.1 · 文档中心': 'LeavesAntiIllegal 3.1.1 · Documentation',
-    'LeavesAntiIllegal 3.1.1 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.1 server installation, configuration, migration, and recovery guide',
-    '插件版本 3.1.1': 'Plugin version 3.1.1',
-    '开发者文档 | LeavesAntiIllegal 3.1.1': 'Developer Guide | LeavesAntiIllegal 3.1.1',
-    '开发者文档 · 3.1.1': 'Developer Guide · 3.1.1',
-    'LeavesAntiIllegal 3.1.1 · 开发者文档': 'LeavesAntiIllegal 3.1.1 · Developer Guide',
-    '# 发布基线\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar\n\n# 兼容 1.20 - 26.2 的统一产物\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar': '# Release baseline\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar\n\n# Unified artifact for 1.20 - 26.2\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.1.jar'
+    '文档中心 | LeavesAntiIllegal 3.1.2': 'Documentation | LeavesAntiIllegal 3.1.2',
+    'LeavesAntiIllegal 3.1.2 · 文档中心': 'LeavesAntiIllegal 3.1.2 · Documentation',
+    'LeavesAntiIllegal 3.1.2 服主安装、配置、迁移与恢复手册': 'LeavesAntiIllegal 3.1.2 server installation, configuration, migration, and recovery guide',
+    '插件版本 3.1.2': 'Plugin version 3.1.2',
+    '开发者文档 | LeavesAntiIllegal 3.1.2': 'Developer Guide | LeavesAntiIllegal 3.1.2',
+    '开发者文档 · 3.1.2': 'Developer Guide · 3.1.2',
+    'LeavesAntiIllegal 3.1.2 · 开发者文档': 'LeavesAntiIllegal 3.1.2 · Developer Guide',
+    '# 发布基线\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar\n\n# 兼容 1.20 - 26.2 的统一产物\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar': '# Release baseline\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar\n\n# Unified artifact for 1.20 - 26.2\nmvn clean package\n# => plugin/target/LeavesAntiIllegal-3.1.2.jar'
   });
 
   const translateText = (value, targetLanguage) => {

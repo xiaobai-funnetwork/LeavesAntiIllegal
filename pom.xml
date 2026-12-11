@@ -19,7 +19,7 @@
     <name>LeavesAntiIllegal</name>
 
 <properties>
-    <revision>3.1.1</revision>
+    <revision>3.1.2</revision>
     <description>基于 Bukkit API 的玩家、容器与离线数据违禁物扫描器</description>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

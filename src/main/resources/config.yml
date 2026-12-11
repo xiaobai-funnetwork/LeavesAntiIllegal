@@ -1,6 +1,6 @@
 # LeavesAntiIllegal 默认配置；适用于 Bukkit API 兼容服务端，修改后执行 /antiillegal reload 重载。
 # 时间单位说明：20 tick = 1 秒；数值越小扫描越频繁，服务器开销也会越高。
-config-version: 3 # 配置结构版本，仅用于识别配置代次；请勿手动改小，例如当前版本为 3。
+config-version: 4 # 配置结构版本，仅用于识别配置代次；请勿手动改小，例如当前版本为 4。
 
 # 是否向拥有 antiillegal.notify 权限的在线管理员发送违禁物通知；示例：false 表示只写控制台日志。
 notify-admins: true # 默认 true；玩家本人不会收到重复的管理员通知。
@@ -118,6 +118,17 @@ check-illegal-stack-size: true # 默认 true；例如 64 把不可堆叠武器�
 check-illegal-attributes: true # 默认 true；仅检查下面列出的七类关键属性。
 # 是否把带不可破坏标记的物品视为违禁。
 check-unbreakable: true # 默认 true；若服务器允许合法不可破坏道具，可设为 false。
+
+# 是否把原版正常生存无法获得的物品视为违禁。
+# 自动覆盖没有物品形态的技术方块（传送门、液体、火、作物方块等），
+# 并叠加下方 unobtainable-materials 中的创造专属物品。
+check-unobtainable-materials: true # 默认 true；自定义菜单/技术服可按需关闭。
+
+# 创造专属但拥有物品形态的材料；未配置该节点时使用内置默认值。
+# 仅接受 Bukkit 材料名称，未知名称会被忽略以兼容旧版本。
+unobtainable-materials:
+  - TRIAL_SPAWNER # 1.21+ 试炼刷怪笼，生存模式无法获得。
+  - VAULT # 1.21+ 宝库，即使精准采集也不掉落。
 
 # 属性修饰器使用绝对值比较；正负数只要绝对值超过上限都会被判定。
 attribute-limits: # 在线 ItemMeta 和离线 NBT 共用这些阈值。

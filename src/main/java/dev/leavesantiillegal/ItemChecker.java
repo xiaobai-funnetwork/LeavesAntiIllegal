@@ -38,6 +38,8 @@ public class ItemChecker {
     private final boolean checkIllegalStackSize;
     private final boolean checkIllegalAttributes;
     private final boolean checkUnbreakable;
+    private final boolean checkUnobtainableMaterials;
+    private final UnobtainableItemRules unobtainableItemRules;
     private final boolean notifyAdmins;
     private final boolean logToConsole;
     private final boolean scanPlayerInventory;
@@ -72,6 +74,8 @@ public class ItemChecker {
         checkIllegalStackSize = config.getBoolean("check-illegal-stack-size", true);
         checkIllegalAttributes = config.getBoolean("check-illegal-attributes", true);
         checkUnbreakable = config.getBoolean("check-unbreakable", true);
+        checkUnobtainableMaterials = config.getBoolean("check-unobtainable-materials", true);
+        unobtainableItemRules = new UnobtainableItemRules(config);
         notifyAdmins = config.getBoolean("notify-admins", true);
         logToConsole = config.getBoolean("log-to-console", true);
 
@@ -229,6 +233,9 @@ public class ItemChecker {
         }
         if (bannedMaterials.contains(item.getType())) {
             return new CheckResult(true, "违禁物品类型: " + item.getType().name());
+        }
+        if (checkUnobtainableMaterials && unobtainableItemRules.isUnobtainable(item.getType())) {
+            return new CheckResult(true, "不可正常获得的物品类型: " + item.getType().name());
         }
 
         if (checkOverpoweredEnchants) {

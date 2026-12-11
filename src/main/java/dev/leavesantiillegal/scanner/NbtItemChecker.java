@@ -10,6 +10,7 @@ import net.querz.nbt.tag.CompoundTag;
 import net.querz.nbt.tag.ListTag;
 import net.querz.nbt.tag.NumberTag;
 import net.querz.nbt.tag.Tag;
+import dev.leavesantiillegal.UnobtainableItemRules;
 import dev.leavesantiillegal.VersionRuntime;
 import org.bukkit.Material;
 import org.bukkit.Bukkit;
@@ -29,6 +30,8 @@ public final class NbtItemChecker {
     private final boolean checkIllegalStackSize;
     private final boolean checkIllegalAttributes;
     private final boolean checkUnbreakable;
+    private final boolean checkUnobtainableMaterials;
+    private final UnobtainableItemRules unobtainableItemRules;
     private final boolean scanNestedContainers;
     private final int maxNestedDepth;
     private final int unknownEnchantMaxLevel;
@@ -74,6 +77,8 @@ public final class NbtItemChecker {
         checkIllegalStackSize = config.getBoolean("check-illegal-stack-size", true);
         checkIllegalAttributes = config.getBoolean("check-illegal-attributes", true);
         checkUnbreakable = config.getBoolean("check-unbreakable", true);
+        checkUnobtainableMaterials = config.getBoolean("check-unobtainable-materials", true);
+        unobtainableItemRules = new UnobtainableItemRules(config);
         scanNestedContainers = config.getBoolean("scanners.nested-containers.enabled", true);
         maxNestedDepth = Math.max(1, config.getInt("scanners.nested-containers.max-depth", 3));
         unknownEnchantMaxLevel = Math.max(1, config.getInt(
@@ -211,10 +216,13 @@ public final class NbtItemChecker {
     private String checkItem(CompoundTag item) {
         String itemId = normalizeId(item.getString("id"));
         if (itemId.isEmpty()) {
-            return null;
+            return looksLikeItem(item) ? "缺少物品 ID" : null;
         }
         if (bannedMaterials.contains(itemId)) {
             return "违禁物品类型: " + itemId.toUpperCase(Locale.ROOT);
+        }
+        if (checkUnobtainableMaterials && unobtainableItemRules.isUnobtainableId(itemId)) {
+            return "不可正常获得的物品类型: " + itemId.toUpperCase(Locale.ROOT);
         }
 
         if (checkIllegalStackSize) {
@@ -417,6 +425,13 @@ public final class NbtItemChecker {
         return list != null && list.getTypeClass() == CompoundTag.class;
     }
 
+    private boolean looksLikeItem(CompoundTag item) {
+        return item.containsKey("count")
+                || item.containsKey("Count")
+                || item.containsKey("components")
+                || item.containsKey("tag");
+    }
+
     private static Map<String, Integer> loadRegisteredEnchantLimits(FileConfiguration config) {
         int multiplier = Math.max(1, config.getInt("enchant-max-multiplier", 1));
         Map<String, Integer> limits = new HashMap<>();
@@ -430,12 +445,7 @@ public final class NbtItemChecker {
     }
 
     private static String normalizeId(String id) {
-        if (id == null) {
-            return "";
-        }
-        String normalized = id.trim().toLowerCase(Locale.ROOT);
-        int separator = normalized.indexOf(':');
-        return separator >= 0 ? normalized.substring(separator + 1) : normalized;
+        return UnobtainableItemRules.normalizeId(id);
     }
 
     public record NbtViolation(String itemId, int amount, String path, String reason) {
